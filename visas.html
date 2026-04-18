@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Verification Portal | ASB Consultant</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .visa-hero {
+            padding-top: 150px;
+            padding-bottom: 50px;
+            text-align: center;
+        }
+        .visa-image-preview {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid var(--glass-border);
+        }
+        /* Make Visa view card nice */
+        .visa-card {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(14, 21, 37, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .visa-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .visa-details { margin-top: 10px; }
+        .visa-details p { margin-bottom: 5px; color: var(--text-main); }
+        .visa-details span { color: var(--gold-light); font-weight: bold; }
+    </style>
+</head>
+
+<body>
+    <!-- SVG Definitions for Gradients -->
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <linearGradient id="goldGradientSvg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E3D1A5" />
+                <stop offset="25%" stop-color="#C5A059" />
+                <stop offset="75%" stop-color="#8B6528" />
+                <stop offset="100%" stop-color="#E3D1A5" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Navigation (5 Tabs) -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100">
+                    <path d="M50 0L93.3 25V75L50 100L6.7 75V25L50 0ZM50 11.5L16.7 30.8V69.2L50 88.5L83.3 69.2V30.8L50 11.5ZM50 23.1L75 37.6V62.4L50 76.9L25 62.4V37.6L50 23.1Z"/>
+                    <circle cx="50" cy="50" r="10" />
+                </svg>
+                <div class="logo-text">
+                    ASB
+                    <span>Consultant</span>
+                </div>
+            </a>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#services-destinations" class="nav-link">Services & Destinations</a></li>
+                <li><a href="index.html#success-stories" class="nav-link">Success Stories</a></li>
+                <li><a href="visas.html" class="nav-link active">Visa Portal</a></li>
+                <li><a href="jobs.html" class="nav-link btn-primary">Job Vacancies</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="visa-hero">
+        <div class="container">
+            <h1 class="gradient-text">Visa Verification Portal</h1>
+            <p style="color:var(--text-muted); font-size:1.2rem; max-width:600px; margin: 0 auto;">Securely track and verify your approved visas or upload new documents via the Admin dashboard.</p>
+        </div>
+    </div>
+
+    <section class="section-padding" style="padding-top: 20px;">
+        <div class="container">
+            
+            <div class="tabs-container">
+                <button class="tab-btn active"><i class="fas fa-search"></i> Check Visa Status</button>
+            </div>
+
+            <!-- VIEW VISAS TAB -->
+            <div id="view" class="tab-content active">
+                <div class="glass-panel" style="padding: 40px; margin-bottom: 30px;">
+                    <div class="search-bar" style="margin-bottom: 0;">
+                        <input type="text" id="searchInput" placeholder="Enter Passport Number to Verify Visa..." onkeyup="searchVisas()">
+                        <button class="btn btn-main" onclick="searchVisas()"><i class="fas fa-search"></i> Verify</button>
+                    </div>
+                </div>
+
+                <div class="data-grid" id="visasContainer">
+                    <!-- Visas injected here by JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center text-muted" style="color:var(--text-muted); font-size: 0.9rem; padding: 20px 0;">
+            &copy; 2026 ASB Consultant. Designed for Excellence.
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+
+    <script src="js/visas.js"></script>
+</body>
+</html>
